@@ -1,0 +1,89 @@
+# Refactoring Project
+
+[![.NET Version](https://img.shields.io/badge/.NET-9.0-blue.svg)](https://dotnet.microsoft.com/)
+[![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-9.0-purple.svg)](https://dotnet.microsoft.com/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+Проект представляет собой ASP.NET Core приложение с аутентификацией, авторизацией и работой с базой данных.
+
+## 📋 Содержание
+
+- [О проекте](#о-проекте)
+- [Предварительные требования](#предварительные-требования)
+- [Установка и запуск](#установка-и-запуск)
+- [Зависимости проекта](#зависимости-проекта)
+- [Настройка базы данных](#настройка-базы-данных)
+- [Структура проекта](#структура-проекта)
+- [API Документация](#api-документация)
+- [Разработка](#разработка)
+- [Тестирование](#тестирование)
+- [Вклад в проект](#вклад-в-проект)
+- [Лицензия](#лицензия)
+
+## 🚀 О проекте
+
+Это ASP.NET Core приложение с поддержкой:
+- JWT аутентификации
+- Identity управления пользователями
+- Entity Framework Core для работы с данными
+- Поддержка SQL Server и PostgreSQL
+- Swagger/OpenAPI документация
+- Хеширования паролей с помощью BCrypt
+
+## ⚙️ Предварительные требования
+
+Перед запуском убедитесь, что у вас установлено:
+
+- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) или выше
+- [SQL Server](https://www.microsoft.com/sql-server/) или [PostgreSQL](https://www.postgresql.org/)
+- Редактор кода (рекомендуется [Visual Studio Code](https://code.visualstudio.com/))
+- Git для управления версиями
+
+### Проверка установки .NET
+
+```bash 
+dotnet --version
+```
+### Запуск проекта:
+Откройте проект в редакторе кода (например, Visual Studio Code)
+
+Настройте строку подключения к базе данных в appsettings.json: 
+В файле appsettings.json в "DefaultConnection": укажите данные админа от бд 
+```
+"Host=localhost;Database=Ref;Username=postgres;Port=5432;Password=123456789" 
+```
+
+Откройте терминал в редакторе
+
+Перейдите в папку проекта:
+
+```
+cd Refactoring
+```
+Восстановите зависимости:
+
+```
+dotnet restore
+```
+
+
+```
+dotnet ef database update
+```
+Запустите приложение:
+
+```
+dotnet run
+```
+После успешного запуска в терминале отобразится: 
+```
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5148
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+```
+Перейдите по адресу по адресу который указан в терминале ( например, http://localhost:5148/index.html). У вас должен открыться и работать свагер
+
