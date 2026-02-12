@@ -59,15 +59,7 @@ public class HallService : IHallService
             _hallCache[hall.Id] = CreateHallResponse(hall);
 
             
-            var hallResp = new Hall
-            {
-                Id = hall.Id,
-                Name = hall.Name,
-                Number = hall.Number,
-                CreatedAt = hall.CreatedAt,
-                UpdatedAt = hall.UpdatedAt,
-
-            };
+            var hallResp = CreateHallResponse(hall);
 
             return hallResp;
         }
@@ -141,15 +133,7 @@ public class HallService : IHallService
         }
 
         
-        var hallResp = new Hall
-        {
-            Id = hall.Id,
-            Name = hall.Name,
-            Number = hall.Number,
-            CreatedAt = hall.CreatedAt,
-            UpdatedAt = hall.UpdatedAt,
-
-        };
+        var hallResp = CreateHallResponse(hall);
 
         _hallCache[id] = hallResp;
 
@@ -199,14 +183,7 @@ public class HallService : IHallService
 
         hall.UpdatedAt = DateTime.UtcNow;
         
-        var hallResp = new Hall
-        {
-            Id = hall.Id,
-            Name = hall.Name,
-            Number = hall.Number,
-            CreatedAt = hall.CreatedAt,
-            UpdatedAt = hall.UpdatedAt,
-        };
+        var hallResp = CreateHallResponse(hall);
 
         await _context.SaveChangesAsync();
 
